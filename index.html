@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Broker Voice Agents: the AI makes the first call</title>
+<meta name="description" content="Two AI voice agents phone flat owners and buyers and hand a structured result to a broker. Try both calls from this page.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#07080D">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/bricolage-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+(function () {
+  var d = document.documentElement, s = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  var q = (location.search.match(/[?&]lang=(en|de)/) || [])[1];
+  d.lang = (q || s('bva-lang')) === 'de' ? 'de' : 'en';
+  document.write('<script defer src="assets/js/content.' + d.lang + '.js"><\/script>');
+  var th = (location.search.match(/[?&]theme=(light|dark)/) || [])[1] || s('bva-theme');
+  d.setAttribute('data-theme', th === 'light' ? 'light' : 'dark');
+  d.classList.add('js');
+})();
+</script>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h3.5l1.8 4.5-2.2 1.4a11 11 0 0 0 5.5 5.5l1.4-2.2L20 15v3.5a1.5 1.5 0 0 1-1.6 1.5A15.5 15.5 0 0 1 4 5.6 1.5 1.5 0 0 1 5 4z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20c.8-3.5 3.7-5.5 7.5-5.5s6.7 2 7.5 5.5"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM4 10.5h16M8 3.5V7M16 3.5V7"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M4 11v2M8 8v8M12 4v16M16 8v8M20 11v2"/></symbol>
+  <symbol id="i-ear" viewBox="0 0 24 24"><path d="M8 9a4 4 0 0 1 8 0c0 2.5-2 3-2 5.5a2.5 2.5 0 0 1-5 0M9.5 9.5a1.5 1.5 0 0 1 3 0"/></symbol>
+  <symbol id="i-brain" viewBox="0 0 24 24"><path d="M9 4.5a3 3 0 0 0-3 3 3 3 0 0 0-2 2.8 3 3 0 0 0 1.5 2.6A3 3 0 0 0 7 18a2.5 2.5 0 0 0 5 .5V5.5A2.5 2.5 0 0 0 9 4.5zM15 4.5a3 3 0 0 1 3 3 3 3 0 0 1 2 2.8 3 3 0 0 1-1.5 2.6A3 3 0 0 1 17 18a2.5 2.5 0 0 1-5 .5"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM6 11.5a6 6 0 0 0 12 0M12 17.5V21"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 7h11M9 12h11M9 17h11M4.5 7h.01M4.5 12h.01M4.5 17h.01"/></symbol>
+  <symbol id="i-language" viewBox="0 0 24 24"><path d="M4 6h9M8.5 4v2M6 6c.5 3 2.5 5.5 5.5 7M12 6c-.5 3-3 6-7 8M12 20l4-9 4 9M13.5 17h5"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h10v11H9zM5 15V4h10"/></symbol>
+  <symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5" fill="currentColor"/></symbol>
+  <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/></symbol>
+  <symbol id="i-check-ring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+</defs></svg>
+
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<header class="bar" id="bar">
+  <div class="bar__in">
+    <a class="brand" href="#hero" aria-label="Broker Voice Agents"><svg class="i" aria-hidden="true"><use href="#i-wave"/></svg><span data-i18n="wordmark">Broker Voice Agents</span></a>
+    <nav class="bar__nav" id="topnav" aria-label="Sections" data-i18n-aria="nav_label">
+      <a href="#idea" data-i18n="nav_idea">Idea</a>
+      <a href="#video" data-i18n="nav_video">Video</a>
+      <a href="#system" data-i18n="nav_system">How it works</a>
+      <a href="#calls" data-i18n="nav_calls">Two calls</a>
+      <a href="#results" data-i18n="nav_results">Results</a>
+      <a href="#guardrails" data-i18n="nav_guardrails">Rules</a>
+      <a href="#quality" data-i18n="nav_quality">Quality</a>
+      <a href="#try" data-i18n="nav_try">Try it</a>
+    </nav>
+    <div class="bar__tools">
+      <div class="seg" role="group" aria-label="Language / Sprache">
+        <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+        <button type="button" data-lang="de" aria-pressed="false" lang="de">DE</button>
+      </div>
+      <button type="button" class="icon-btn theme-btn" id="theme-btn" aria-pressed="false" aria-label="Projector theme" data-i18n-aria="theme"><svg class="i sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="i moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      <a class="pillcall" href="https://is.gd/csG85I" target="_blank" rel="noopener noreferrer"><span class="dot dot--o"></span><span data-i18n="pill_owner">Owner call</span><span class="sr-only" data-i18n="new_tab">(opens in a new tab)</span></a>
+      <a class="pillcall" href="https://is.gd/ezJMsY" target="_blank" rel="noopener noreferrer"><span class="dot dot--b"></span><span data-i18n="pill_buyer">Buyer call</span><span class="sr-only" data-i18n="new_tab">(opens in a new tab)</span></a>
+      <a class="tryshort" href="#try" data-i18n="try_short">Try it</a>
+      <button type="button" class="icon-btn menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg><span data-i18n="menu">Menu</span></button>
+    </div>
+  </div>
+  <nav class="menu" id="menu" hidden aria-label="Sections" data-i18n-aria="nav_label">
+    <a href="#idea" data-i18n="nav_idea">Idea</a><a href="#video" data-i18n="nav_video">Video</a><a href="#system" data-i18n="nav_system">How it works</a><a href="#calls" data-i18n="nav_calls">Two calls</a><a href="#results" data-i18n="nav_results">Results</a><a href="#guardrails" data-i18n="nav_guardrails">Rules</a><a href="#quality" data-i18n="nav_quality">Quality</a><a href="#try" data-i18n="nav_try">Try it</a><a href="#next" data-i18n="nav_next">Next</a>
+  </nav>
+</header>
+
+<nav class="rail" id="rail" aria-label="Sections" data-i18n-aria="nav_label"><ul></ul></nav>
+
+<main id="main">
+<noscript><p class="wrap small muted" style="padding-top:16px">Interactive diagrams need JavaScript. The demo links and the video work without it.</p></noscript>
+
+<!-- 1. HERO -->
+<section class="sec hero" id="hero" aria-labelledby="h-hero">
+  <div class="mesh" aria-hidden="true"><i class="m3"></i><i class="m1"></i><i class="m2"></i></div>
+  <div class="wrap">
+    <h1 class="h1" id="h-hero"><span class="l" data-i18n="h1a">The AI makes the first call.</span> <span class="l" data-i18n="h1b">Your brokers make the second.</span></h1>
+    <div class="hero__sub hero__m-order-sub">
+      <div class="hero__txt">
+      <p data-i18n="hero_sub">Two voice agents that phone flat owners and buyers, ask the right questions and hand a clean result to a broker. The system as it works today: try both calls from this page.</p>
+      <a class="textlink" href="#video"><span data-i18n="hero_link">Watch the 73-second video</span><svg class="i sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      </div>
+      <aside class="hcard" aria-label="The two voices" data-i18n-aria="hero_card_h">
+        <span class="badge-ex hcard__ex" data-i18n="hc_ex">Example</span>
+        <div class="hb hb--o"><p class="hb__w small"><span class="dot dot--o"></span>Laura</p><p class="hb__de" lang="de">„Guten Tag, hier ist die KI-Assistentin von Muster Immobilien.“</p><p class="hb__en small" data-i18n="hc_laura">Hello, this is the AI assistant from Muster Immobilien.</p></div>
+        <div class="hb hb--b"><p class="hb__w small"><span class="dot dot--b"></span>Lucy</p><p class="hb__de" lang="de">„Möchten Sie sich die Wohnung einmal ansehen?“</p><p class="hb__en small" data-i18n="hc_lucy">Would you like to come and see it?</p></div>
+      </aside>
+    </div>
+    <div class="vl vl--hero hero__m-order-vl" id="vl-hero" aria-hidden="true"></div>
+    <div class="tiles hero__m-order-tiles">
+      <a class="tile tile--o hero-t" href="https://is.gd/csG85I" target="_blank" rel="noopener noreferrer" data-hot="o">
+        <span class="tile__face">
+          <span class="tile__top"><span class="ring"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span><span class="tile__tag" data-i18n="o_tag">Owner call · Laura</span></span>
+          <svg class="i tile__arrow" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+          <span class="tile__head" data-i18n="o_head">Take Laura's call</span>
+          <span class="tile__sub" data-i18n="o_sub">You play the flat owner.</span>
+          <span class="tile__foot"><span data-i18n="tile_foot">Opens in a new tab</span></span>
+        </span>
+      </a>
+      <a class="tile tile--b hero-t" href="https://is.gd/ezJMsY" target="_blank" rel="noopener noreferrer" data-hot="b">
+        <span class="tile__face">
+          <span class="tile__top"><span class="ring"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span><span class="tile__tag" data-i18n="b_tag">Buyer call · Lucy</span></span>
+          <svg class="i tile__arrow" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+          <span class="tile__head" data-i18n="b_head">Take Lucy's call</span>
+          <span class="tile__sub" data-i18n="b_sub">You play a buyer with a search profile.</span>
+          <span class="tile__foot"><span data-i18n="tile_foot">Opens in a new tab</span></span>
+        </span>
+      </a>
+    </div>
+    <p class="hero__cap hero__m-order-cap" data-i18n="hero_cap">In both demos you are “Thomas Weber”. Allow the microphone. German by default, English works too.</p>
+  </div>
+</section>
+
+<!-- 2. IDEA -->
+<section class="sec" id="idea" aria-labelledby="h-idea">
+  <div class="wrap">
+    <div class="sh sh--split rv">
+      <h2 id="h-idea" data-i18n="idea_h">Every contact deserves a call. Nobody has time for all of them.</h2>
+      <p class="lead" data-i18n="idea_lead">An owner asks for a valuation and nobody calls back. Two AI callers make that first call and hand every promising answer to a broker.</p>
+    </div>
+    <figure class="lanes" id="lanes">
+      <figcaption class="sr-only" data-i18n="idea_fig">Two lines of one story.</figcaption>
+      <div class="lanes__body"></div>
+    </figure>
+    <div class="stays rv">
+      <h3 data-i18n="stays_h">What stays with your brokers</h3>
+      <div class="stays__cols">
+        <p><span class="dot dot--o"></span><strong data-i18n="lane_o">Owner call · Laura</strong><br><span data-i18n="stays_o">Valuation, price, contract, viewings, commission.</span></p>
+        <p><span class="dot dot--b"></span><strong data-i18n="lane_b">Buyer call · Lucy</strong><br><span data-i18n="stays_b">Confirming the viewing, the exposé, price talks, contract.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. VIDEO -->
+<section class="sec" id="video" aria-labelledby="h-video">
+  <div class="wrap">
+    <div class="vid">
+      <div class="vid__head">
+        <h2 id="h-video" data-i18n="video_h">The whole idea in 73 seconds</h2>
+        <p class="lead" data-i18n="video_lead">German voice-over, with the same two voices you hear in the demos: Laura and Lucy.</p>
+      </div>
+      <div class="vid__player rv">
+       <div class="vid__frame" data-glow="">
+        <video id="vid" controls preload="metadata" playsinline poster="assets/img/poster.jpg" aria-describedby="beats-list" width="1920" height="1080">
+          <source src="media/Makler-KI-Assistentin-DE.mp4" type="video/mp4">
+          <track kind="captions" src="media/captions-en.vtt" srclang="en" label="English" default>
+          <track kind="captions" src="media/captions-de.vtt" srclang="de" label="Deutsch">
+          <p><span data-i18n="video_fallback">Your browser cannot play the video.</span> <a href="media/Makler-KI-Assistentin-DE.mp4" download data-i18n="video_dl">Download it (27 MB).</a></p>
+        </video>
+        <div class="vid__meta">
+          <div class="subs" id="subs" role="group" aria-label="Subtitles" data-i18n-aria="subs_label">
+            <span class="small muted" data-i18n="subs_label">Subtitles</span>
+            <div class="seg seg--sm">
+              <button type="button" data-sub="en" aria-pressed="true" data-i18n="subs_en">English</button>
+              <button type="button" data-sub="de" aria-pressed="false" data-i18n="subs_de">Deutsch</button>
+              <button type="button" data-sub="off" aria-pressed="false" data-i18n="subs_off">Off</button>
+            </div>
+          </div>
+          <p class="small muted" data-i18n="video_lang">Video language: German</p>
+        </div>
+       </div>
+      </div>
+      <div class="vid__beats rv">
+        <h3 data-i18n="beats_h">The story in seven beats</h3>
+        <p class="small muted" data-i18n="beats_hint">Click a beat to jump to it in the video.</p>
+        <ol class="beats" id="beats-list"></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. SYSTEM -->
+<section class="sec" id="system" aria-labelledby="h-system">
+  <div class="wrap">
+    <div class="sh sh--split rv">
+      <h2 id="h-system" data-i18n="system_h">How one call works</h2>
+      <p class="lead" data-i18n="system_lead">From a contact on a list to a broker's follow-up. Click a step.</p>
+    </div>
+    <figure class="arch" id="arch">
+      <figcaption class="sr-only" data-i18n="arch_fig">How one call works.</figcaption>
+      <div class="arch__body"></div>
+    </figure>
+    <p class="arch__status" id="arch-status" role="status" aria-live="polite"></p>
+    <div class="arch__ctl">
+      <button type="button" class="btn btn--play" id="arch-run" aria-pressed="false"><svg class="i sm" aria-hidden="true"><use href="#i-play"/></svg><span data-i18n="arch_run">Run a call</span></button>
+      <button type="button" class="switch" id="real-toggle" aria-pressed="false"><span class="switch__t" aria-hidden="true"><i></i></span><span data-i18n="toggle_real">Show what real calls add</span></button>
+      <p class="legend small muted"><span class="lg lg--solid" aria-hidden="true"></span><span class="lg lg--dash" aria-hidden="true"></span><span data-i18n="legend">Solid = in the demo today; dashed = needed for real calls</span></p>
+    </div>
+    <div class="panel detail" id="arch-detail" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- 5. CALLS -->
+<section class="sec" id="calls" aria-labelledby="h-calls">
+  <div class="wrap">
+    <div class="sh sh--wide rv">
+      <h2 id="h-calls" data-i18n="calls_h">Two calls, step by step</h2>
+      <p class="lead" data-i18n="calls_lead">The system as it works today.</p>
+    </div>
+    <div class="calls" id="calls-app"></div>
+  </div>
+</section>
+
+<!-- 6. RESULTS -->
+<section class="sec" id="results" aria-labelledby="h-results">
+  <div class="wrap">
+    <div class="sh rv">
+      <h2 id="h-results" data-i18n="results_h">What the broker gets back</h2>
+      <p class="lead" data-i18n="results_lead">Every call ends in a structured result.</p>
+    </div>
+    <div class="results" id="results-app"></div>
+  </div>
+</section>
+
+<!-- 7. GUARDRAILS -->
+<section class="sec" id="guardrails" aria-labelledby="h-guard">
+  <div class="wrap">
+    <div class="sh sh--split rv">
+      <h2 id="h-guard" data-i18n="guard_h">Rules it follows on every call</h2>
+      <p class="lead" data-i18n="guard_lead">Read the rules, then throw a curveball and see what the AI says.</p>
+    </div>
+    <div class="guard" id="guard-app"></div>
+  </div>
+</section>
+
+<!-- 8. QUALITY -->
+<section class="sec" id="quality" aria-labelledby="h-quality">
+  <div class="wrap">
+    <div class="sh sh--split rv">
+      <h2 id="h-quality" data-i18n="quality_h">Tested before you try it</h2>
+      <p class="lead" data-i18n="quality_lead">Reviews, fixes, practice calls and automatic checks, plus an honest list of what still needs real testing.</p>
+    </div>
+    <div class="quality" id="quality-app"></div>
+  </div>
+</section>
+
+<!-- 9. TRY -->
+<section class="sec try" id="try" aria-labelledby="h-try">
+  <div class="wrap">
+    <div class="try__head rv">
+      <h2 id="h-try" data-i18n="try_h">Call them yourself</h2>
+      <p class="lead" data-i18n="try_lead">Two links. Each opens a voice call in your browser. You play “Thomas Weber”; the AI plays the broker's assistant.</p>
+    </div>
+    <div class="vl vl--try" id="vl-try" aria-hidden="true"></div>
+    <div class="try__tiles">
+      <div class="try__col" data-role="owner">
+        <a class="tile tile--o tile--big" href="https://is.gd/csG85I" target="_blank" rel="noopener noreferrer" data-hot="o">
+          <span class="tile__face">
+            <span class="tile__top"><span class="ring"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span><span class="tile__tag" data-i18n="o_tag">Owner call · Laura</span></span>
+            <svg class="i tile__arrow" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+            <span class="tile__head" data-i18n="try_o_btn">Call Laura</span>
+            <span class="tile__sub" data-i18n="try_o_role">You are Thomas Weber, owner of a flat at Musterstraße 12 in Pankow. You asked about a valuation last year.</span>
+            <span class="tile__foot"><span data-i18n="tile_foot">Opens in a new tab</span></span>
+          </span>
+        </a>
+        <p class="urlrow"><code class="url">is.gd/csG85I</code><button type="button" class="copy" data-copy="https://is.gd/csG85I"><svg class="i sm" aria-hidden="true"><use href="#i-copy"/></svg><span data-i18n="copy">Copy link</span></button></p>
+        <h3 class="small things-h" data-i18n="things_h">Things to try</h3>
+        <ul class="things" id="things-o"></ul>
+      </div>
+      <div class="try__col" data-role="buyer">
+        <a class="tile tile--b tile--big" href="https://is.gd/ezJMsY" target="_blank" rel="noopener noreferrer" data-hot="b">
+          <span class="tile__face">
+            <span class="tile__top"><span class="ring"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span><span class="tile__tag" data-i18n="b_tag">Buyer call · Lucy</span></span>
+            <svg class="i tile__arrow" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+            <span class="tile__head" data-i18n="try_b_btn">Call Lucy</span>
+            <span class="tile__sub" data-i18n="try_b_role">You are Thomas Weber. You are searching for a three-room flat in Pankow, up to 450,000 euros.</span>
+            <span class="tile__foot"><span data-i18n="tile_foot">Opens in a new tab</span></span>
+          </span>
+        </a>
+        <p class="urlrow"><code class="url">is.gd/ezJMsY</code><button type="button" class="copy" data-copy="https://is.gd/ezJMsY"><svg class="i sm" aria-hidden="true"><use href="#i-copy"/></svg><span data-i18n="copy">Copy link</span></button></p>
+        <h3 class="small things-h" data-i18n="things_h">Things to try</h3>
+        <ul class="things" id="things-b"></ul>
+      </div>
+    </div>
+    <p class="sr-only" id="copy-live" aria-live="polite"></p>
+    <div class="try__steps">
+      <h3 data-i18n="steps_h">Four steps</h3>
+      <ol class="steps4">
+        <li><span data-i18n="st1">Click a button. ElevenLabs opens in a new tab.</span></li>
+        <li><span data-i18n="st2">Allow the microphone when the browser asks.</span></li>
+        <li><span data-i18n="st3">Click Call and answer as Thomas Weber.</span></li>
+        <li><span data-i18n="st4">Speak German, or switch to English any time. A call lasts 5 minutes at most.</span></li>
+      </ol>
+    </div>
+    <ul class="notes small" id="try-notes"></ul>
+  </div>
+</section>
+
+<!-- 10. NEXT -->
+<section class="sec" id="next" aria-labelledby="h-next">
+  <div class="wrap">
+    <div class="sh sh--split rv">
+      <h2 id="h-next" data-i18n="next_h">From demo to real calls</h2>
+      <p class="lead" data-i18n="next_lead">The demo shows how the conversation works. For real calls, these things have to be in place first.</p>
+    </div>
+    <div class="next" id="next-app"></div>
+    <div class="closing">
+      <a class="pillbtn pillbtn--o" href="https://is.gd/csG85I" target="_blank" rel="noopener noreferrer"><span class="dot dot--o"></span><span data-i18n="try_o_btn">Call Laura</span><svg class="i sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg><span class="sr-only" data-i18n="new_tab">(opens in a new tab)</span></a>
+      <a class="pillbtn pillbtn--b" href="https://is.gd/ezJMsY" target="_blank" rel="noopener noreferrer"><span class="dot dot--b"></span><span data-i18n="try_b_btn">Call Lucy</span><svg class="i sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg><span class="sr-only" data-i18n="new_tab">(opens in a new tab)</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap foot">
+  <p data-i18n="foot1">Prepared by Saurabh · December 2026</p>
+  <p class="small muted" data-i18n="foot2">All names, the flat and the buyer's search are made up.</p>
+  <div class="foot__row"><p class="small muted" data-i18n="foot3">Keys: N next · P previous · L language</p><button type="button" class="textlink" data-theme-toggle><svg class="i sm" aria-hidden="true"><use href="#i-sun"/></svg><span data-i18n="theme">Projector theme</span></button><a class="textlink" href="#hero" data-i18n="back_top">Back to top</a></div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
