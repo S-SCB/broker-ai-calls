@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Broker Voice Agents: the AI makes the first call</title>
 <meta name="description" content="Two AI voice agents phone flat owners and buyers and hand a structured result to a broker. Try both calls from this page.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#07080D">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F5F3EE">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/bricolage-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -17,8 +17,8 @@
   var q = (location.search.match(/[?&]lang=(en|de)/) || [])[1];
   d.lang = (q || s('bva-lang')) === 'de' ? 'de' : 'en';
   document.write('<script defer src="assets/js/content.' + d.lang + '.js"><\/script>');
-  var th = (location.search.match(/[?&]theme=(light|dark)/) || [])[1] || s('bva-theme');
-  d.setAttribute('data-theme', th === 'light' ? 'light' : 'dark');
+  var th = (location.search.match(/[?&]theme=(light|dark)/) || [])[1] || s('bva-theme-choice');
+  d.setAttribute('data-theme', th === 'dark' ? 'dark' : 'light');
   d.classList.add('js');
 })();
 </script>
